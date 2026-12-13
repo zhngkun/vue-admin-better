@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-cmn-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="IE=edge" http-equiv="X-UA-Compatible" />
+    <meta content="width=device-width,initial-scale=1.0" name="viewport" />
+    <link href="favicon.ico" rel="icon" />
+    <meta content="vue shop vite 源码,vue admin pro 源码,vue admin plus 源码" name="keywords" />
+    <meta content="vue-admin-better" name="author" />
+    <link href="static/css/loading.css" rel="stylesheet" />
+    <script>
+      /**
+       * 对外直达链接支持：允许不带 # 访问公开页面，
+       * 例如 https://example.com/piracy-evidence → 自动转为 #/piracy-evidence。
+       * 仅对白名单内的公开路径生效，其余路径一律保持原样，不影响后台路由。
+       */
+      ;(function () {
+        var PUBLIC_PATHS = ['/piracy-evidence']
+        var path = window.location.pathname
+        var prefix = null
+        for (var i = 0; i < PUBLIC_PATHS.length; i++) {
+          var p = PUBLIC_PATHS[i]
+          if (path.slice(-p.length) === p) {
+            prefix = path.slice(0, path.length - p.length)
+            break
+          }
+          if (path.slice(-(p.length + 1)) === p + '/') {
+            prefix = path.slice(0, path.length - p.length - 1)
+            break
+          }
+        }
+        if (prefix !== null) {
+          window.location.replace(prefix + '/#/piracy-evidence' + window.location.search)
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <noscript>非常抱歉鉴于安全考量,您无法查看Admin Better 源代码，该系统基于vue-admin-better开发</noscript>
+    <div id="vue-admin-better">
+      <div class="first-loading-wrp">
+        <div class="loading-wrp">
+          <span class="dot dot-spin">
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+          </span>
+        </div>
+        <h1>Admin Better</h1>
+      </div>
+    </div>
+    <script>
+      ;/^http(s*):\/\//.test(location.href) || alert('基于vue-admin-beautiful-pro开源版开发的项目需要部署到服务器下访问')
+    </script>
+    <script>
+      if (window.location.hostname !== 'localhost') {
+        var _hmt = _hmt || []
+        ;(function () {
+          var hm = document.createElement('script')
+          hm.src = 'https://hm.baidu.com/hm.js?7174bade1219f9cc272e7978f9523fc8'
+          var s = document.getElementsByTagName('script')[0]
+          s.parentNode.insertBefore(hm, s)
+        })()
+      }
+    </script>
+  <script defer src="js/styles.7d7a4741.js"></script><script defer src="js/vab-layouts.f33ab943.js"></script><script defer src="js/vendors.437d2942.js"></script><script defer src="js/element-ui.753e3c0b.js"></script><script defer src="js/vue.40946867.js"></script><script defer src="js/21.6c6799dc.js"></script><script defer src="js/app.d4550962.js"></script></body>
+</html>
