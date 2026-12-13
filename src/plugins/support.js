@@ -1,5 +1,4 @@
 import { MessageBox } from 'element-ui'
-import { dependencies } from '../../package.json'
 
 if (!!window.ActiveXObject || 'ActiveXObject' in window) {
   MessageBox({
@@ -15,4 +14,3 @@ if (!!window.ActiveXObject || 'ActiveXObject' in window) {
     dangerouslyUseHTMLString: true,
   })
 }
-if (!dependencies['vab-icon'] || !dependencies['layouts']) document.body.innerHTML = ''

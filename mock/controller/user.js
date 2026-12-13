@@ -74,13 +74,7 @@ module.exports = [
         data: {
           permissions,
           username,
-          'avatar|1': [
-            'https://gcore.jsdelivr.net/gh/zxwk1998/image/avatar/avatar_1.png',
-            'https://gcore.jsdelivr.net/gh/zxwk1998/image/avatar/avatar_2.png',
-            'https://gcore.jsdelivr.net/gh/zxwk1998/image/avatar/avatar_3.png',
-            'https://gcore.jsdelivr.net/gh/zxwk1998/image/avatar/avatar_4.png',
-            'https://gcore.jsdelivr.net/gh/zxwk1998/image/avatar/avatar_5.png',
-          ],
+          'avatar|1': ['https://gcore.jsdelivr.net/gh/zxwk1998/image/avatar/avatar_1.png'],
         },
       }
     },

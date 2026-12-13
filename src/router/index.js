@@ -33,6 +33,14 @@ export const constantRoutes = [
     component: () => import('@/views/404'),
     hidden: true,
   },
+  // 对外公开路由：无需登录即可访问（不带后台布局，独立页面）
+  {
+    path: '/piracy-evidence',
+    name: 'PiracyEvidencePublic',
+    component: () => import('@/views/rights/piracyEvidence/index'),
+    // publicAccess：免登录直达，路由守卫优先放行，不依赖 token
+    meta: { title: '盗版取证', publicAccess: true },
+  },
 ]
 
 export const asyncRoutes = [
@@ -53,6 +61,25 @@ export const asyncRoutes = [
       },
     ],
   },
+  {
+    path: '/stock',
+    component: Layout,
+    redirect: 'noRedirect',
+    name: 'Stock',
+    meta: {
+      title: '天天养基',
+      icon: 'chart-line',
+      permissions: ['admin'],
+    },
+    children: [
+      {
+        path: 'https://qdii.vuejs-core.cn',
+        name: 'Qdii',
+        meta: { title: '天天养基', icon: 'chart-line', target: '_blank' },
+      },
+    ],
+  },
+
   /* {
     path: "/test",
     component: Layout,
@@ -206,20 +233,54 @@ export const asyncRoutes = [
         meta: { title: '错误日志模拟', permissions: ['admin'] },
       },
       {
-        path: 'https://github.com/zxwk1998/vue-admin-better/',
-        name: 'ExternalLink',
+        path: 'external-link',
+        component: EmptyLayout,
+        redirect: 'noRedirect',
         meta: {
           title: '外链',
-          target: '_blank',
-          permissions: ['admin', 'editor'],
-          badge: 'New',
         },
+        children: [
+          {
+            path: 'https://github.com/zxwk1998/vue-admin-better/',
+            name: 'ExternalLink',
+            meta: {
+              title: '外链',
+              target: '_blank',
+              permissions: ['admin', 'editor'],
+              badge: 'New',
+            },
+          },
+        ],
       },
       {
         path: 'more',
         name: 'More',
         component: () => import('@/views/vab/more/index'),
         meta: { title: '关于', permissions: ['admin'] },
+      },
+      {
+        path: 'chart',
+        name: 'Chart',
+        component: () => import('@/views/vab/chart/index'),
+        meta: { title: '图表', permissions: ['admin'] },
+      },
+      {
+        path: 'tab',
+        name: 'Tab',
+        component: () => import('@/views/vab/tab/index'),
+        meta: { title: '选项卡', permissions: ['admin'] },
+      },
+      {
+        path: 'editor',
+        name: 'Editor',
+        component: () => import('@/views/vab/editor/index'),
+        meta: { title: '编辑器', permissions: ['admin'] },
+      },
+      {
+        path: 'qrCode',
+        name: 'QrCode',
+        component: () => import('@/views/vab/qrCode/index'),
+        meta: { title: '二维码', permissions: ['admin'] },
       },
     ],
   },
@@ -247,6 +308,22 @@ export const asyncRoutes = [
         name: 'MenuManagement',
         component: () => import('@/views/personnelManagement/menuManagement/index'),
         meta: { title: '菜单管理', badge: 'New' },
+      },
+    ],
+  },
+  {
+    path: '/rights',
+    component: Layout,
+    redirect: 'noRedirect',
+    name: 'Rights',
+    meta: { title: '维权', icon: 'shield-alt', permissions: ['admin'] },
+    children: [
+      {
+        // 菜单入口统一跳转到免登录的独立页面，避免出现「同一页面两个地址、一个有菜单一个没有」
+        path: 'piracyEvidence',
+        name: 'PiracyEvidence',
+        redirect: '/piracy-evidence',
+        meta: { title: '盗版取证', badge: 'New' },
       },
     ],
   },
@@ -303,6 +380,64 @@ export const asyncRoutes = [
       },
     ],
   },
+  {
+    path: '/store',
+    component: Layout,
+    meta: {
+      title: '',
+      icon: '',
+    },
+    children: [
+      {
+        path: 'https://vuejs-core.cn/store',
+        meta: {
+          title: '模板市场',
+          target: '_blank',
+          icon: 'mortar-pestle',
+          badge: 'Hot',
+        },
+      },
+    ],
+  },
+  {
+    path: '/external-job',
+    component: Layout,
+    meta: {
+      title: '',
+      icon: '',
+    },
+    children: [
+      {
+        path: 'https://qdii.vuejs-core.cn',
+        meta: {
+          title: '天天养基',
+          target: '_blank',
+          icon: 'horse-head',
+          badge: 'New',
+        },
+      },
+    ],
+  },
+  {
+    path: '/donate-menu',
+    component: Layout,
+    meta: {
+      title: '支持我们',
+      icon: 'heart',
+    },
+    children: [
+      {
+        path: '/donate',
+        component: () => import('@/views/donate/index'),
+        meta: {
+          title: '支持我们',
+          icon: 'heart',
+          badge: 'Donate',
+        },
+      },
+    ],
+  },
+
   {
     path: '*',
     redirect: '/404',

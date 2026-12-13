@@ -17,11 +17,9 @@ const setting = {
   //简写
   abbreviation: 'vab',
   //开发环境端口号
-  devPort: '81',
-  //版本号
-  version: process.env.VUE_APP_VERSION,
-  //这一项非常重要！请务必保留MIT协议下package.json及copyright作者信息 即可免费商用，不遵守此项约定你将无法使用该框架，如需自定义版权信息请联系QQ1204505056
-  copyright: 'vab',
+  devPort: '8090',
+  //copyright
+  copyright: 'zxwk1998',
   //是否显示页面底部自定义版权信息
   footerCopyright: true,
   //是否显示顶部进度条
@@ -31,7 +29,7 @@ const setting = {
   // 路由模式，可选值为 history 或 hash
   routerMode: 'hash',
   //不经过token校验的路由
-  routesWhiteList: ['/login', '/register', '/404', '/401'],
+  routesWhiteList: ['/login', '/register', '/404', '/401', '/piracy-evidence'],
   //加载时显示文字
   loadingText: '正在加载中...',
   //token名称
@@ -45,7 +43,7 @@ const setting = {
   //是否显示logo，不显示时设置false，显示时请填写remixIcon图标名称，暂时只支持设置remixIcon
   logo: 'vuejs-fill',
   //是否显示在页面高亮错误
-  errorLog: ['development', 'production'],
+  errorLog: ['development'],
   //是否开启登录拦截
   loginInterception: true,
   //是否开启登录RSA加密
@@ -64,7 +62,5 @@ const setting = {
   templateFolder: 'project',
   //是否显示终端donation打印
   donation: true,
-  //是否开启图片压缩
-  imageCompression: true,
 }
 module.exports = setting
